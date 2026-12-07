@@ -30,8 +30,19 @@ Then start a new session. Check with `claude plugin list`.
 3. If you see `Usage n/a`, the mod works but your account or login sent no rate-limit figures.
 4. If nothing at all shows, run `claude --debug` and look for lines that start with `usage-line-mode:`.
 
+## Plain-terminal fallback
+
+The band above is drawn by the Claude app. For a plain terminal there is a one-line status script, `fallback/playbook_statusline.py` (model, mode, context use, 5-hour and weekly limit use as text). Copy it somewhere and point `statusLine` in `~/.claude/settings.json` at it:
+
+```json
+{ "statusLine": { "type": "command", "command": "python3 /path/to/playbook_statusline.py" } }
+```
+
+It was moved here from claude-code-starter-kit, which no longer installs a status line.
+
 ## Test
 
 ```bash
 node --experimental-strip-types --test usage-line-mode/hooks/format.test.mjs
+python3 -m unittest discover -s fallback/tests
 ```
