@@ -1,0 +1,37 @@
+# claude-code-usage-line-mode
+
+A status band for the Claude desktop app (Code tab). It draws one line above the prompt (illustrative layout):
+
+```
+Mode coding · Python     Session ▰▰▰▰▰▰▰▱▱▱ 72%  2h05m   Week ▰▰▱▱▱▱▱▱▱▱ 18%  3d4h
+```
+
+- Usage bars for the 5-hour and weekly limits, with time to reset (warn at 70%, critical at 90%).
+- The current mode, read from `~/.claude/mode` (line 1 = mode, line 2 = languages) when that file exists.
+- When the account sends no rate-limit data, the band says `Usage n/a (no rate-limit data)` instead of showing nothing, so a missing bar is not mistaken for a mod that did not load.
+
+Based on [usage-line](https://github.com/daboy-dev/claude-code-usage-line) by daboy-dev (MIT). Needs Claude Code v2.1.287 or later.
+
+## Install
+
+In the app, or in a shell:
+
+```bash
+claude plugin marketplace add nkangmin/claude-code-usage-line-mode
+claude plugin install usage-line-mode@claude-code-usage-line-mode
+```
+
+Then start a new session. Check with `claude plugin list`.
+
+## If no bar shows
+
+1. `claude plugin list` must show `usage-line-mode`. If not, install again.
+2. The band is drawn by the app, not by a plain terminal.
+3. If you see `Usage n/a`, the mod works but your account or login sent no rate-limit figures.
+4. If nothing at all shows, run `claude --debug` and look for lines that start with `usage-line-mode:`.
+
+## Test
+
+```bash
+node --experimental-strip-types --test usage-line-mode/hooks/format.test.mjs
+```

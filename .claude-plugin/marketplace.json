@@ -1,0 +1,11 @@
+{
+  "name": "claude-code-usage-line-mode",
+  "owner": { "name": "nkangmin" },
+  "plugins": [
+    {
+      "name": "usage-line-mode",
+      "source": "./usage-line-mode",
+      "description": "Status band for the Claude app: usage bars for the 5-hour and weekly limits with time to reset, plus the current mode read from ~/.claude/mode. Shows a note when the account reports no rate limits."
+    }
+  ]
+}
