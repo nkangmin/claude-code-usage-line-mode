@@ -10,8 +10,8 @@
       "description": "Status band for the Claude app: usage bars for the 5-hour and weekly limits with time to reset, plus the current mode read from ~/.claude/mode. Shows a note when the account reports no rate limits."
     },
     {
-      "name": "mode-tools",
-      "source": "./mode-tools",
+      "name": "work-mode-switch",
+      "source": "./work-mode-switch",
       "description": "/document and /coding commands: switch connectors and local skills for the work mode, list what to turn on or off, and write ~/.claude/mode for the status band."
     }
   ]
