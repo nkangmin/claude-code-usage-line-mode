@@ -1,0 +1,1 @@
+{ "name": "mode-tools", "version": "0.1.0", "description": "/document and /coding: switch connectors and local skills per work mode, show what to turn on or off, and write ~/.claude/mode for the status band" }

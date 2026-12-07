@@ -23,6 +23,16 @@ claude plugin install usage-line-mode@claude-code-usage-line-mode
 
 Then start a new session. Check with `claude plugin list`.
 
+## Mode commands (mode-tools)
+
+A second plugin in this repo adds `/mode-tools:document` and `/mode-tools:coding`. They read what is on, switch connectors and the local skills in `~/.claude/skills` and `skills-off` for the task, show the plugins you turn on or off yourself, and write `~/.claude/mode` (line 1 mode, line 2 languages), which the band above displays.
+
+```bash
+claude plugin install mode-tools@claude-code-usage-line-mode
+```
+
+They were moved here from claude-code-starter-kit. claude.ai skills cannot be switched by any tool, so the commands leave them alone. Local skill changes apply from a new session.
+
 ## If no bar shows
 
 1. `claude plugin list` must show `usage-line-mode`. If not, install again.
