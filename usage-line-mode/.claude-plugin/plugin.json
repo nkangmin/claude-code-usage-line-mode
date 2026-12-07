@@ -1,1 +1,8 @@
-{ "name": "usage-line-mode", "version": "0.2.0", "description": "usage-line (daboy-dev, MIT) plus the current mode from ~/.claude/mode, and a note when no rate-limit data arrives" }
+{
+  "name": "usage-line-mode",
+  "version": "0.3.0",
+  "description": "Status band (usage bars plus current mode) and /document, /coding commands that switch connectors and local skills per work mode",
+  "author": {
+    "name": "nkangmin"
+  }
+}

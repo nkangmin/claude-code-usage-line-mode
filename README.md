@@ -21,15 +21,13 @@ claude plugin marketplace add nkangmin/claude-code-usage-line-mode
 claude plugin install usage-line-mode@claude-code-usage-line-mode
 ```
 
+This installs the band and the mode commands together. Because it contains a status-band mod, it cannot be listed in Anthropic's public directory by an organization that is not Verified, so it is installed from this marketplace.
+
 Then start a new session. Check with `claude plugin list`.
 
-## Mode commands (work-mode-switch)
+## Mode commands
 
-A second plugin in this repo adds `/work-mode-switch:document` and `/work-mode-switch:coding`. They read what is on, switch connectors and the local skills in `~/.claude/skills` and `skills-off` for the task, show the plugins you turn on or off yourself, and write `~/.claude/mode` (line 1 mode, line 2 languages), which the band above displays.
-
-```bash
-claude plugin install work-mode-switch@claude-code-usage-line-mode
-```
+The same plugin adds `/usage-line-mode:document` and `/usage-line-mode:coding`. They read what is on, switch connectors and the local skills in `~/.claude/skills` and `skills-off` for the task, show the plugins you turn on or off yourself, and write `~/.claude/mode` (line 1 mode, line 2 languages), which the band displays. One install gives both.
 
 They were moved here from claude-code-starter-kit. claude.ai skills cannot be switched by any tool, so the commands leave them alone. Local skill changes apply from a new session.
 
