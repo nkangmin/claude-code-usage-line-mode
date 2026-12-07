@@ -1,6 +1,6 @@
 {
   "name": "usage-line-mode",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Status band (usage bars plus current mode) and /document, /coding commands that switch connectors and local skills per work mode",
   "author": {
     "name": "nkangmin"
