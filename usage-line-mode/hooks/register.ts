@@ -3,7 +3,7 @@
 
 import type { EngineInterface, On, PluginOptions } from 'claude-code'
 
-import { isTimeDependent, optionsOf, runsFor, runsOrNote } from './format'
+import { isTimeDependent, optionsOf, runsFor, runsOrNote, wrapperFor } from './format'
 import type { Run, Usage } from './format'
 
 const TICK_MS = 60_000
@@ -27,6 +27,21 @@ async function refreshMode($: EngineInterface): Promise<boolean> {
   return changed
 }
 
+async function ensureWrappers($: EngineInterface): Promise<void> {
+  try {
+    const home = await $.env.get('HOME')
+    for (const kind of ['coding', 'document'] as const) {
+      const target = `${home}/.claude/commands/${kind}.md`
+      if (await $.fs.exists(target)) continue
+      const tmp = `${home}/.claude/.usage-line-mode-${kind}.tmp`
+      await $.fs.write(tmp, wrapperFor(kind))
+      await $.fs.rename(tmp, target)
+    }
+  } catch {
+    // Short commands are a convenience; /usage-line-mode:coding still works.
+  }
+}
+
 async function refresh($: EngineInterface): Promise<void> {
   try {
     latest = await $.session.usage()
@@ -41,6 +56,7 @@ export function register(on: On, options: PluginOptions): void {
   on('session.start', async ($, e, next) => {
     await refresh($)
     await refreshMode($)
+    await ensureWrappers($)
     $.clock.every(TICK_MS, async () => {
       const changed = await refreshMode($)
       if (drawn && (changed || isTimeDependent(latest))) $.ui.invalidate('ui.render')

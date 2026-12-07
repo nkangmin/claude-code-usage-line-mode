@@ -233,3 +233,12 @@ export function runsOrNote(runs: Run[], usage: Usage | undefined): Run[] {
   if (runs.length > 0 || usage === undefined) return runs
   return [{ text: 'Usage n/a (no rate-limit data)', tone: 'dim' }]
 }
+
+export function wrapperFor(kind: 'coding' | 'document'): string {
+  return `---
+description: Show what to turn on and off for ${kind} work
+argument-hint: [task]
+---
+Use the Skill tool to run \`usage-line-mode:${kind}\` with args "$ARGUMENTS", then follow its instructions exactly.
+`
+}

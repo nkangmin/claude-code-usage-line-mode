@@ -8,9 +8,7 @@ Read the current state; change nothing yourself except connectors in step 3, loc
 
 0. Delete `~/.claude/mode` (`rm -f`) so the status line shows no mode while things are being switched.
 1. Read: `mcp__ccd_connectors__session_connectors_status` (connectors), `ListPlugins` (claude.ai plugins on the account), `ListSkills` (claude.ai skills), and `ls ~/.claude/skills ~/.claude/skills-off` (local skills). Load the tools with ToolSearch if they are deferred.
-2. Compare with these lists and keep only what differs from the current state:
-   - On: connectors Claude Docs, Gmail, Google Drive, Notion; plugins claude-md-management, microsoft-docs, Writing Skills, Copyedit & Proofreading; claude.ai skills docs, docx, pdf, pptx, xlsx; local skills doc-coauthoring, documentation-writer, technical-writing.
-   - Off: plugins Python language server, quick-gate-python, py-pit, code-review, frontend-design, security-guidance, claude-code-setup, playwright, context7, superpowers; local skills code-review, debug, refactor, python-testing-patterns.
+2. Decide from what you read, not from a fixed list (the account and the computer may be new): pick what fits document work to turn on and what does not to turn off, among connectors, local skills, and the skills of enabled plugins and claude.ai. Keep only what differs from the current state.
 3. Connectors: switch them with `mcp__ccd_connectors__set_session_connector_enabled` (the user approves each call), then say the change applies when the turn ends.
 3a. Local skills: switch them yourself, without asking. Judge each skill in `~/.claude/skills` and `~/.claude/skills-off` against the lists below and against what this task needs: move one that is not needed to `~/.claude/skills-off` and one that is needed to `~/.claude/skills` (`mv`; check the target is free, never overwrite). Say what moved in one line; it applies from the next session. claude.ai skills have no switch any tool can use: never claim to switch them.
 4. Everything else no tool can switch. Do not open a browser and do not write text lists.

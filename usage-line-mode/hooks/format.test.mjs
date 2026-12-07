@@ -16,3 +16,9 @@ test('a drawn bar is kept as is', () => {
   assert.ok(runs.some((r) => r.text.includes('▰')))
   assert.equal(runsOrNote(runs, usage), runs)
 })
+
+test('wrapperFor hands over to the plugin skill', async () => {
+  const { wrapperFor } = await import('./format.ts')
+  assert.match(wrapperFor('coding'), /usage-line-mode:coding/)
+  assert.match(wrapperFor('document'), /usage-line-mode:document/)
+})

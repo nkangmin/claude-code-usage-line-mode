@@ -29,7 +29,7 @@ Then start a new session. Check with `claude plugin list`.
 
 The same plugin adds `/usage-line-mode:document` and `/usage-line-mode:coding`. They read what is on, switch connectors and the local skills in `~/.claude/skills` and `skills-off` for the task, show the plugins you turn on or off yourself, and write `~/.claude/mode` (line 1 mode, line 2 languages), which the band displays. One install gives both.
 
-For the short names `/coding` and `/document`, run `/usage-line-mode:shortcuts` once per computer. It writes two small wrapper files in `~/.claude/commands` that hand over to the plugin commands, so updates still reach them.
+The short names `/coding` and `/document` are created automatically at the first session after install (two small wrapper files in `~/.claude/commands`, written only if missing; they hand over to the plugin commands, so updates still reach them).
 
 They were moved here from claude-code-starter-kit. claude.ai skills cannot be switched by any tool, so the commands leave them alone. Local skill changes apply from a new session.
 
